@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search book</title>
+</head>
+<body>
+
+<form method="get" th:action="@{/books/search}">
+    <label for="q">Enter a search query: </label>
+    <input type="text" id="q" name="q"/>
+    <button type="submit">Search!</button>
+</form>
+
+<div th:if="${response != null and response.isEmpty()}">
+    <p style="color:red;">Book not found</p>
+</div>
+
+<div th:if="${response != null and response.isPresent()}">
+    <div th:with="book=${response.get()}">
+        <p th:text="${book.title + '; Author: ' + book.author}"></p>
+
+        <div style="color:red;" th:if="${owner == null}">
+            <p>the book is free</p>
+        </div>
+
+        <div th:if="${owner}">
+            <span>The owner of this book: </span>
+            <span style="color: green;" th:text="${owner.fio}"></span>
+        </div>
+    </div>
+</div>
+<hr/>
+
+</body>
+</html>

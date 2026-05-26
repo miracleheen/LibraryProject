@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<a th:text="${person.fio + ', ' + person.birthday}">Value</a>
+
+<div th:if="${books.isEmpty()}">
+    <p style="color:red; font-weight:bold">Person don't give no one book</p>
+    <hr>
+</div>
+
+<div th:unless="${books.isEmpty()}">
+    <hr>
+    <b>Books:</b>
+    <br>
+
+    <table>
+        <tbody>
+        <tr th:each="book : ${books}"
+            th:style="${book.overdueBook} ? 'color: red;' : 'color: black;'">
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.yearOfProduction}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <hr>
+</div>
+
+<form th:method="GET" th:action="@{/people/{id}/edit(id=${person.getId()})}">
+    <input type="submit" value="Edit person!">
+</form>
+
+<br>
+
+<form th:method="DELETE" th:action="@{/people/{id}(id=${person.getId()}) }">
+    <input type="submit" value="Delete person!">
+</form>
+
+</body>
+</html>

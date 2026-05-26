@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show book</title>
+</head>
+<body>
+
+<a th:text="${'ID: ' + books.id + '; Author: ' + books.author + '; Title: ' + books.title}"></a>
+
+<div th:if="${owner}">
+    <span style="font-weight: bold; color: indianred;">This book current now: </span> <span th:text="${owner.getFio()}"></span>
+    <form th:method="PATCH" th:action="@{/books/{id}/release(id=${books.id})}">
+        <input type="submit" value="Release the book!">
+    </form>
+</div>
+
+<div th:if="${people}">
+    <span style="font-weight: bold; color: seagreen;">This book is free. Who should i assign it to?</span>
+    <form th:method="PATCH" th:action="@{/books/{id}/assign(id=${books.id})}">
+        <label for="person">Choose a person: </label>
+        <select th:object="${person}" th:field="*{id}" id="person">
+            <option th:each="person : ${people}" th:value="${person.id}" th:text="${person.fio}">
+            </option>
+        </select>
+
+        <input type="submit" value="Assign the book"/>
+    </form>
+</div>
+
+<br>
+
+<form th:method="GET" th:action="@{/books/{id}/edit(id=${books.id})}">
+    <input type="submit" value="Edit book">
+</form>
+
+<br>
+
+<form th:method="DELETE" th:action="@{/books/{id}(id=${books.id})}">
+    <input type="submit" value="Delete book">
+</form>
+
+</body>
+</html>

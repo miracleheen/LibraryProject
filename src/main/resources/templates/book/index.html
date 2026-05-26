@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+<div th:with="data=${page != null ? page.content : books}">
+    <div th:each="book : ${data}">
+        <a th:href="@{/books/{id}(id=${book.id})}"
+           th:text="${'ID: ' + book.id + '; Author: ' + book.author + '; Title: ' + book.title + '; Year: '+ book.yearOfProduction}">
+        </a>
+    </div>
+</div>
+
+<br>
+
+<a th:href="@{/books/new}">Create Book</a>
+
+</body>
+</html>
